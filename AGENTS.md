@@ -68,4 +68,4 @@ Long-term goal: collect listings from external job APIs, then filter and rank th
   - Layout departs slightly from the design: the sidebar appears at `lg` with 2 card columns, and 3 columns start at `xl`. On mobile the dashboard is a 2×2 grid.
   - Apply links only render for http(s) URLs (`utils/urlUtils.js`, checked with malicious inputs).
   - No inline scripts or style attributes in markup, so the CSP can stay strict. React's `style` prop sets styles from JavaScript, which the CSP allows. Keep it that way.
-- Git: initialized locally on the `main` branch. GitHub remote not set up yet (public repo planned).
+- Git: public repo at https://github.com/JJosephE/careerhub (`origin`, branch `main`). Commits use the GitHub noreply email (repo-local config). Never commit secrets: the repo is public.
