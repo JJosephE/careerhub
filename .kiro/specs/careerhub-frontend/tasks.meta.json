@@ -1,0 +1,1023 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Initialize a new Vite + React project inside `careerhub/` using `npm create vite@latest careerhub -- --template react`": [
+      {
+        "executionId": "0ca2f25a-19e4-47f0-98a1-3845d4ba29f9",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796417009435
+      },
+      {
+        "executionId": "0ca2f25a-19e4-47f0-98a1-3845d4ba29f9",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796417036936
+      },
+      {
+        "executionId": "0ca2f25a-19e4-47f0-98a1-3845d4ba29f9",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796417412391
+      }
+    ],
+    "1.2 Install Tailwind CSS v3, PostCSS, and Autoprefixer; run `npx tailwindcss init -p`; configure `tailwind.config.js` with `darkMode: 'class'` and content paths covering `index.html` and `src/**/*.{js,jsx}`": [
+      {
+        "executionId": "0ca2f25a-19e4-47f0-98a1-3845d4ba29f9",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796417011713
+      },
+      {
+        "executionId": "0ca2f25a-19e4-47f0-98a1-3845d4ba29f9",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796417415147
+      },
+      {
+        "executionId": "0ca2f25a-19e4-47f0-98a1-3845d4ba29f9",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796417503977
+      }
+    ],
+    "1.3 Configure `vite.config.js` with `base: './'` and confirm the build output directory is `dist/`": [
+      {
+        "executionId": "0ca2f25a-19e4-47f0-98a1-3845d4ba29f9",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796417013073
+      },
+      {
+        "executionId": "0ca2f25a-19e4-47f0-98a1-3845d4ba29f9",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796417417259
+      },
+      {
+        "executionId": "0ca2f25a-19e4-47f0-98a1-3845d4ba29f9",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796417506593
+      }
+    ],
+    "1.4 Create the full `src/` directory structure: `data/`, `services/`, `context/`, `hooks/`, `components/layout/`, `components/navigation/`, `components/dashboard/`, `components/filters/`, `components/jobs/`, `components/states/`, `utils/`": [
+      {
+        "executionId": "0ca2f25a-19e4-47f0-98a1-3845d4ba29f9",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796417013677
+      },
+      {
+        "executionId": "0ca2f25a-19e4-47f0-98a1-3845d4ba29f9",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796417419495
+      },
+      {
+        "executionId": "0ca2f25a-19e4-47f0-98a1-3845d4ba29f9",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796417508857
+      }
+    ],
+    "1.5 Write the `README.md` with sections: Project Overview, Prerequisites, Installation, Running Locally (`npm run dev`), Production Build (`npm run build`), Project Structure, Future AWS Integration": [
+      {
+        "executionId": "0ca2f25a-19e4-47f0-98a1-3845d4ba29f9",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796417014017
+      },
+      {
+        "executionId": "0ca2f25a-19e4-47f0-98a1-3845d4ba29f9",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796417421643
+      },
+      {
+        "executionId": "0ca2f25a-19e4-47f0-98a1-3845d4ba29f9",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796417511144
+      }
+    ],
+    "2.1 Create `src/data/tech-jobs.json` with 18 fictitious job listings covering cybersecurity, cloud engineering, DevOps, infrastructure, and IT support roles; every entry must include all required fields (`id`, `profileId: \"tech\"`, `isMockData: true`, `title`, `company`, `location`, `isRemote`, `employmentType`, `datePosted`, `applicationDeadline`, `relevanceScore`, `description`, `applyUrl`, `tags`)": [
+      {
+        "executionId": "0ca2f25a-19e4-47f0-98a1-3845d4ba29f9",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796417014190
+      },
+      {
+        "executionId": "0ca2f25a-19e4-47f0-98a1-3845d4ba29f9",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796417514559
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796421943523
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796422190126
+      }
+    ],
+    "2.2 Create `src/data/legal-jobs.json` with 15 fictitious job listings covering associate attorney, paralegal, legal researcher, compliance analyst, and law internship roles with the same field schema and `profileId: \"legal\"`": [
+      {
+        "executionId": "0ca2f25a-19e4-47f0-98a1-3845d4ba29f9",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796417014622
+      },
+      {
+        "executionId": "0ca2f25a-19e4-47f0-98a1-3845d4ba29f9",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796417516541
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796421945479
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796422192680
+      }
+    ],
+    "2.3 Distribute `datePosted` values across tech and legal JSON files so that at least 4 listings per profile fall within the last 7 days (relative to build date), enabling the \"New\" badge and \"New This Week\" stat to render non-zero in the demo": [
+      {
+        "executionId": "0ca2f25a-19e4-47f0-98a1-3845d4ba29f9",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796417015270
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796422203352
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796422462692
+      }
+    ],
+    "2.4 Include at least 2 listings per profile with `applicationDeadline` within 3 days of the reference date to demonstrate the \"Urgent\" badge": [
+      {
+        "executionId": "0ca2f25a-19e4-47f0-98a1-3845d4ba29f9",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796417015610
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796422205550
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796422465134
+      }
+    ],
+    "3.1 Implement `src/services/jobService.js` — export `fetchJobsByProfile(profileId)` that dynamically imports the matching JSON file, wraps the result in a 300ms artificial delay, and returns the array; add a comment block explaining which lines to replace with an `fetch(VITE_API_BASE_URL)` call": [
+      {
+        "executionId": "0ca2f25a-19e4-47f0-98a1-3845d4ba29f9",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796417015808
+      },
+      {
+        "executionId": "0ca2f25a-19e4-47f0-98a1-3845d4ba29f9",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796417518728
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796421947624
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796422195373
+      }
+    ],
+    "3.2 Implement `src/services/storageService.js` — export `getBookmarks`, `setBookmarks`, `getAppStatuses`, `setAppStatus`, `getActiveProfile`, `setActiveProfile`, `getTheme`, `setTheme`; wrap every `localStorage` call in try/catch and log a warning on failure; use the `careerhub_` key prefix": [
+      {
+        "executionId": "0ca2f25a-19e4-47f0-98a1-3845d4ba29f9",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796417016236
+      },
+      {
+        "executionId": "0ca2f25a-19e4-47f0-98a1-3845d4ba29f9",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796417520906
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796421949727
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796422198133
+      }
+    ],
+    "4.1 Implement `src/utils/dateUtils.js` — export `isNewListing(datePosted)`, `isUrgentDeadline(deadline)`, `formatDate(isoString)`, and `getDateRangeStart(option)`": [
+      {
+        "executionId": "0ca2f25a-19e4-47f0-98a1-3845d4ba29f9",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796417016621
+      },
+      {
+        "executionId": "0ca2f25a-19e4-47f0-98a1-3845d4ba29f9",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796417522963
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796421952209
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796422200849
+      }
+    ],
+    "4.2 Implement `src/utils/filterUtils.js` — export `applyFilters(jobs, filters)` that runs the filter pipeline in design order, and `sortJobs(jobs, sortBy)` that sorts by `datePosted` desc or `relevanceScore` desc": [
+      {
+        "executionId": "0ca2f25a-19e4-47f0-98a1-3845d4ba29f9",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796417017181
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796422207527
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796422469389
+      }
+    ],
+    "5.1 Implement `src/context/ThemeContext.jsx` — read stored theme from `storageService`, fall back to OS preference, apply/remove `dark` class on `<html>`, expose `{ theme, toggleTheme }`, persist on toggle": [
+      {
+        "executionId": "0ca2f25a-19e4-47f0-98a1-3845d4ba29f9",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796417017522
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796422473724
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796422574838
+      }
+    ],
+    "5.2 Implement `src/context/ProfileContext.jsx` — read stored active profile, default to `'tech'`, expose `{ activeProfile, setActiveProfile }`, persist on change": [
+      {
+        "executionId": "0ca2f25a-19e4-47f0-98a1-3845d4ba29f9",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796417018021
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796422476042
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796422576883
+      }
+    ],
+    "5.3 Implement `src/context/JobDataContext.jsx` — call `fetchJobsByProfile(activeProfile)` on mount and on profile change; manage `{ jobs, loading, error }` state; expose `reload`; handle async cleanup": [
+      {
+        "executionId": "0ca2f25a-19e4-47f0-98a1-3845d4ba29f9",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796417018375
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796422478503
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796422579135
+      }
+    ],
+    "5.4 Implement `src/context/BookmarkContext.jsx` — initialize from `storageService`, refresh on profile change, expose `{ bookmarks, toggleBookmark, isBookmarked }`, persist on toggle, keep lists profile-scoped": [
+      {
+        "executionId": "0ca2f25a-19e4-47f0-98a1-3845d4ba29f9",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796417018758
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796422480793
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796422581246
+      }
+    ],
+    "5.5 Implement `src/context/AppStatusContext.jsx` — initialize from `storageService`, refresh on profile change, expose `{ statuses, setStatus }`, persist on change": [
+      {
+        "executionId": "0ca2f25a-19e4-47f0-98a1-3845d4ba29f9",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796417018936
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796422483142
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796422583259
+      }
+    ],
+    "5.6 Create `src/context/AppProviders.jsx` that composes all five providers in a single wrapper component": [
+      {
+        "executionId": "0ca2f25a-19e4-47f0-98a1-3845d4ba29f9",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796417019379
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796422585215
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796422615840
+      }
+    ],
+    "6.1 Implement `src/hooks/useFilteredJobs.js` — accept filter/sort params, read `jobs` from `JobDataContext`, return processed array via `useMemo`": [
+      {
+        "executionId": "0ca2f25a-19e4-47f0-98a1-3845d4ba29f9",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796417020364
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796422587189
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796422919616
+      }
+    ],
+    "6.2 Implement `src/hooks/useLocalStorage.js` — a generic `useLocalStorage(key, defaultValue)` hook": [
+      {
+        "executionId": "0ca2f25a-19e4-47f0-98a1-3845d4ba29f9",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796417020795
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796422589157
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796422921785
+      }
+    ],
+    "7.1 Implement `src/components/layout/Navbar.jsx` — render logo/wordmark and `ThemeToggle`; use Tailwind classes responsive to `dark` class on `<html>`": [
+      {
+        "executionId": "0ca2f25a-19e4-47f0-98a1-3845d4ba29f9",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796417021207
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796422925299
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796423003370
+      }
+    ],
+    "7.2 Implement the `ThemeToggle` button inside `Navbar.jsx` — sun/moon icon, calls `toggleTheme()`, minimum 44×44px touch target": [
+      {
+        "executionId": "0ca2f25a-19e4-47f0-98a1-3845d4ba29f9",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796417021497
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796422927898
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796423006008
+      }
+    ],
+    "7.3 Implement `src/components/layout/DemoBanner.jsx` — a non-dismissible amber strip with the fictitious-data disclaimer": [
+      {
+        "executionId": "0ca2f25a-19e4-47f0-98a1-3845d4ba29f9",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796417021795
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796422930268
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796423309505
+      }
+    ],
+    "7.4 Implement `src/components/layout/Layout.jsx` — assemble `Navbar`, `DemoBanner`, and main content area; apply base colors; ensure no horizontal overflow": [
+      {
+        "executionId": "0ca2f25a-19e4-47f0-98a1-3845d4ba29f9",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796417022189
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796422932595
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796423312779
+      }
+    ],
+    "7.5 Implement `src/components/navigation/ProfileTabs.jsx` — two tab buttons reading from and writing to `ProfileContext`": [
+      {
+        "executionId": "0ca2f25a-19e4-47f0-98a1-3845d4ba29f9",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796417022607
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796422935605
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796423315895
+      }
+    ],
+    "7.6 Implement `src/components/navigation/ViewToggle.jsx` — \"All Jobs\" / \"Saved Jobs\" toggle": [
+      {
+        "executionId": "0ca2f25a-19e4-47f0-98a1-3845d4ba29f9",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796417022991
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796422937958
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796423318862
+      }
+    ],
+    "8.1 Implement `src/components/dashboard/StatCard.jsx` — labeled metric tile accepting `{ label, value, icon }` with light/dark styles": [
+      {
+        "executionId": "0ca2f25a-19e4-47f0-98a1-3845d4ba29f9",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796417023361
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796422940739
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796423322604
+      }
+    ],
+    "8.2 Implement `src/components/dashboard/DashboardPanel.jsx` — derive four stats from context (total listings, new this week, saved jobs, active applications) and render four `StatCard` components in a responsive grid": [
+      {
+        "executionId": "0ca2f25a-19e4-47f0-98a1-3845d4ba29f9",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796417023538
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796422943442
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796423325329
+      }
+    ],
+    "9.1 Implement `src/components/filters/SearchInput.jsx` — controlled text input with clear button, 150ms debounce, 44px minimum height": [
+      {
+        "executionId": "0ca2f25a-19e4-47f0-98a1-3845d4ba29f9",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796417023969
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796423328834
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796533275859
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796533610927
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796573464504
+      }
+    ],
+    "9.2 Implement `src/components/filters/EmploymentTypeFilter.jsx` — select/button group with options All, Full-time, Part-time, Contract, Internship, Freelance": [
+      {
+        "executionId": "0ca2f25a-19e4-47f0-98a1-3845d4ba29f9",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796417024335
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796423331095
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796533289518
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796533613896
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796573467089
+      }
+    ],
+    "9.3 Implement `src/components/filters/LocationFilter.jsx` — text input for location substring filter": [
+      {
+        "executionId": "0ca2f25a-19e4-47f0-98a1-3845d4ba29f9",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796417024594
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796423333203
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796533292024
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796533616304
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796573472437
+      }
+    ],
+    "9.4 Implement `src/components/filters/RemoteToggle.jsx` — labeled toggle switch, minimum 44px touch target": [
+      {
+        "executionId": "0ca2f25a-19e4-47f0-98a1-3845d4ba29f9",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796417024955
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796423335608
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796533294451
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796533618534
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796573477294
+      }
+    ],
+    "9.5 Implement `src/components/filters/DatePostedFilter.jsx` — select with All time, Last 24 hours, Last 7 days, Last 30 days": [
+      {
+        "executionId": "0ca2f25a-19e4-47f0-98a1-3845d4ba29f9",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796417025398
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796423337738
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796533297333
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796533620955
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796573479811
+      }
+    ],
+    "9.6 Implement `src/components/filters/SortSelector.jsx` — select with Newest First and Highest Relevance, defaulting to Newest First": [
+      {
+        "executionId": "0ca2f25a-19e4-47f0-98a1-3845d4ba29f9",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796417025755
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796423340294
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796533601238
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796573483238
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796573518795
+      }
+    ],
+    "9.7 Implement `src/components/filters/ClearFiltersButton.jsx` — renders only when a filter is non-default; calls passed-in `onClear`": [
+      {
+        "executionId": "0ca2f25a-19e4-47f0-98a1-3845d4ba29f9",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796417025961
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796423342779
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796533604535
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796573485746
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796573521531
+      }
+    ],
+    "9.8 Implement `src/components/filters/SearchFilterBar.jsx` — compose all filter subcomponents; collapsible drawer on mobile (< 640px), inline on desktop": [
+      {
+        "executionId": "0ca2f25a-19e4-47f0-98a1-3845d4ba29f9",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796417026343
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796423344913
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796533607581
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796573488512
+      }
+    ],
+    "10.1 Implement `src/components/jobs/BadgeRow.jsx` — render \"New\" (green), \"Urgent\" (red/orange), and \"Demo\" (gray) badges based on props using `dateUtils` helpers": [
+      {
+        "executionId": "0ca2f25a-19e4-47f0-98a1-3845d4ba29f9",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796417026573
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796423347253
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796533231901
+      }
+    ],
+    "10.2 Implement `src/components/jobs/RelevanceIndicator.jsx` — numeric score with a color-transitioning progress bar (red < 40, yellow 40–69, green ≥ 70)": [
+      {
+        "executionId": "0ca2f25a-19e4-47f0-98a1-3845d4ba29f9",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796417026957
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796423349801
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796533236541
+      }
+    ],
+    "10.3 Implement `src/components/jobs/ApplicationStatusSelector.jsx` — select with five status options; apply color-coded border/badge per status; call `setStatus` on change": [
+      {
+        "executionId": "0ca2f25a-19e4-47f0-98a1-3845d4ba29f9",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796417027406
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796423351984
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796533262159
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796573492583
+      }
+    ],
+    "10.4 Implement `src/components/jobs/BookmarkButton.jsx` — filled/unfilled bookmark icon button, minimum 44×44px, accessible aria-label": [
+      {
+        "executionId": "0ca2f25a-19e4-47f0-98a1-3845d4ba29f9",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796417027816
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796423354336
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796533265549
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796573494888
+      }
+    ],
+    "10.5 Implement `src/components/jobs/JobCard.jsx` — compose all job card subcomponents with light/dark styles; never import JSON directly": [
+      {
+        "executionId": "0ca2f25a-19e4-47f0-98a1-3845d4ba29f9",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796417028156
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796423356711
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796533268945
+      }
+    ],
+    "10.6 Implement `src/components/jobs/JobListingsArea.jsx` — read filter/sort state, call `useFilteredJobs`, render `LoadingState`, `ErrorState`, `EmptyState`, or the responsive job grid": [
+      {
+        "executionId": "0ca2f25a-19e4-47f0-98a1-3845d4ba29f9",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796417028419
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796423359069
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796533272416
+      }
+    ],
+    "11.1 Implement `src/components/states/LoadingState.jsx` — animated skeleton or spinner with an `aria-live` region": [
+      {
+        "executionId": "0ca2f25a-19e4-47f0-98a1-3845d4ba29f9",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796417028819
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796423361017
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796533278355
+      }
+    ],
+    "11.2 Implement `src/components/states/ErrorState.jsx` — error icon, message, and \"Try Again\" button that calls `reload()` from `JobDataContext`": [
+      {
+        "executionId": "0ca2f25a-19e4-47f0-98a1-3845d4ba29f9",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796417029199
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796423364008
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796533281483
+      }
+    ],
+    "11.3 Implement `src/components/states/EmptyState.jsx` — contextual message with a `reason` prop distinguishing empty profile from no-results-after-filter": [
+      {
+        "executionId": "0ca2f25a-19e4-47f0-98a1-3845d4ba29f9",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796417029605
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796423366054
+      },
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796533284389
+      }
+    ],
+    "12.1 Implement `src/App.jsx` — wrap in `AppProviders`; render `Layout` with `ProfileTabs`, `DashboardPanel`, `SearchFilterBar`, `ViewToggle`, and `JobListingsArea`; manage filter state at this level": [
+      {
+        "executionId": "0ca2f25a-19e4-47f0-98a1-3845d4ba29f9",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796417030017
+      }
+    ],
+    "12.2 Implement `src/main.jsx` — mount `<App />` to `#root`; apply stored theme class to `<html>` synchronously before React renders": [
+      {
+        "executionId": "0ca2f25a-19e4-47f0-98a1-3845d4ba29f9",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796417030369
+      }
+    ],
+    "12.3 Update `index.html` — set page title to \"CareerHub\", add `<meta name=\"description\">`, confirm `id=\"root\"` on the div": [
+      {
+        "executionId": "0ca2f25a-19e4-47f0-98a1-3845d4ba29f9",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796417030579
+      }
+    ],
+    "13.1 Verify and fix any horizontal overflow at 320px viewport width": [
+      {
+        "executionId": "0ca2f25a-19e4-47f0-98a1-3845d4ba29f9",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796417030751
+      }
+    ],
+    "13.2 Verify the mobile filter drawer opens and closes and all controls are reachable": [
+      {
+        "executionId": "0ca2f25a-19e4-47f0-98a1-3845d4ba29f9",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796417030979
+      }
+    ],
+    "13.3 Verify all interactive elements are at least 44×44px on mobile viewport": [
+      {
+        "executionId": "0ca2f25a-19e4-47f0-98a1-3845d4ba29f9",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796417031385
+      }
+    ],
+    "13.4 Apply consistent spacing, typography, and color palette across light and dark modes": [
+      {
+        "executionId": "0ca2f25a-19e4-47f0-98a1-3845d4ba29f9",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796417031727
+      }
+    ],
+    "14.1 Run `npm run build` and confirm `dist/` contains only HTML, CSS, JS, and assets; confirm all paths in `dist/index.html` are relative": [
+      {
+        "executionId": "0ca2f25a-19e4-47f0-98a1-3845d4ba29f9",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796417032421
+      }
+    ],
+    "14.2 Serve `dist/` locally (e.g., `npx serve dist`) and verify the app loads from a non-root path": [
+      {
+        "executionId": "0ca2f25a-19e4-47f0-98a1-3845d4ba29f9",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796417032800
+      }
+    ],
+    "14.3 Confirm `npm run dev` starts the Vite dev server and the app is accessible at `http://localhost:5173`": [
+      {
+        "executionId": "0ca2f25a-19e4-47f0-98a1-3845d4ba29f9",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796417033258
+      }
+    ],
+    "1. Project scaffolding and configuration": [
+      {
+        "executionId": "0ca2f25a-19e4-47f0-98a1-3845d4ba29f9",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796417511639
+      }
+    ],
+    "3. Data and storage services": [
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796422198442
+      }
+    ],
+    "2. Mock data files": [
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796422466477
+      }
+    ],
+    "4. Utility functions": [
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796422470503
+      }
+    ],
+    "5. React context providers": [
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796422616356
+      }
+    ],
+    "6. Custom hooks": [
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796422922004
+      }
+    ],
+    "7. Layout and navigation components": [
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796423319394
+      }
+    ],
+    "8. Dashboard panel": [
+      {
+        "executionId": "a40c72d8-58de-4ec2-b090-0572eb134e2e",
+        "chatSessionId": "sess_decbd6f9-9d50-4ad4-940b-e838f494e794",
+        "timestamp": 1796423325725
+      }
+    ]
+  }
+}

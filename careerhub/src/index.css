@@ -1,0 +1,8 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Native controls (selects, scrollbars, date pickers) follow the theme. */
+html.dark {
+  color-scheme: dark;
+}
