@@ -52,14 +52,14 @@ Long-term goal: collect listings from external job APIs, then filter and rank th
 - Tick items in `tasks.md` as they're completed. Run lint and build (and tests, once they exist) after meaningful changes.
 - Keep explanations short.
 
-## Known state (as of 2026-12-06)
+## Known state (as of 2026-12-13)
 - Tasks 1–14 are done. The frontend is complete on mock data and ready to deploy to S3 + CloudFront.
 - Lint and the build pass. The only lint output is 10 harmless fast-refresh warnings on the context files.
 - Checked in headless Chrome against the production build served from a sub-path (scratch scripts, not saved in the repo):
   - 22 interaction checks
   - no sideways scrolling at widths from 320 to 1920px
   - the CSP suggested in the README causes no violations
-- Next: task 15, tests (optional; Vitest + React Testing Library). After that, backend and API work, which needs the user's AWS setup first.
+- The user is working through `docs/aws/01` (S3 + CloudFront, Free flat-rate plan). Next: finish deployment, then Guide 02 (GitHub Actions + OIDC). Task 15 (tests, optional) is still open.
 - `careerhub/README.md` → "Deployment Requirements" lists what the S3 and CloudFront setup needs: OAC, cache headers, security headers and a CSP. Keep it current whenever the app's needs change.
 - Implementation notes:
   - Mock dates are shifted so the newest listing is "today" (`shiftMockDatesToToday` in `jobService.js`, mock only).
@@ -68,4 +68,5 @@ Long-term goal: collect listings from external job APIs, then filter and rank th
   - Layout departs slightly from the design: the sidebar appears at `lg` with 2 card columns, and 3 columns start at `xl`. On mobile the dashboard is a 2×2 grid.
   - Apply links only render for http(s) URLs (`utils/urlUtils.js`, checked with malicious inputs).
   - No inline scripts or style attributes in markup, so the CSP can stay strict. React's `style` prop sets styles from JavaScript, which the CSP allows. Keep it that way.
+  - The CSP ships as a `<meta>` tag added only to the production build (`cspMetaPlugin` in `vite.config.js`), because the user's CloudFront Free plan doesn't allow custom response-headers policies. CloudFront attaches the managed `SecurityHeadersPolicy` for the other headers. Tested: an injected inline script is blocked and the app still passes all 22 checks.
 - Git: public repo at https://github.com/JJosephE/careerhub (`origin`, branch `main`). Commits use the GitHub noreply email (repo-local config). Never commit secrets: the repo is public.

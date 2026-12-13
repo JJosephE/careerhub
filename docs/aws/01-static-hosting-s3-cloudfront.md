@@ -121,24 +121,40 @@ Click `index.html` → copy its **Object URL** → open it in a browser. You sho
 
 ## Step 4: Create the CloudFront distribution
 
-CloudFront console → **Create distribution**. (The wizard may ask you to choose a *pricing plan*, such as a free flat-rate plan versus pay-as-you-go. Either is fine for this project. If you're unsure, screenshot it and ask.)
+CloudFront console → **Create distribution**. The wizard asks a few simple questions per page and fills in most technical settings for you. Labels change over time, so match them by meaning.
 
-| Setting | Value | Why |
+### 4a. Click through the wizard
+
+| Wizard page | Choose | Why |
 |---|---|---|
-| Origin domain | Pick **your bucket** from the list (`<bucket>.s3.<region>.amazonaws.com`) | This is the S3 *REST* endpoint. Don't use an `s3-website` endpoint; that's the public-website feature, and OAC doesn't work with it. |
-| Origin access | **Origin access control settings (recommended)** → create a new OAC (signing: *Sign requests*) | CloudFront signs every request to S3 with SigV4, so S3 can verify it's genuinely your distribution. (*OAI* is the older mechanism; OAC replaced it.) |
-| Bucket policy | Let the console update it, **or** copy the policy it shows (see below) | Without it, S3 rejects CloudFront's signed requests, because nothing grants it access yet. |
-| Viewer protocol policy | **Redirect HTTP to HTTPS** | All traffic is encrypted. CloudFront provides a free TLS certificate for `*.cloudfront.net`. |
-| Allowed HTTP methods | **GET, HEAD** | A static site only needs to be read. Don't allow `PUT` or `DELETE` through the CDN. |
-| Cache policy | **CachingOptimized** (managed) | Caches at the edge, follows the `Cache-Control` headers you set within its min/max limits, and turns on gzip/Brotli compression. |
-| Web Application Firewall (WAF) | **Do not enable** for now (unless your plan includes it at no cost) | WAF blocks malicious traffic patterns but adds monthly cost on pay-as-you-go. Worth revisiting once there's a real API behind the site. |
-| Price class | *North America and Europe* is fine | Fewer edge locations; mostly a cost lever for high traffic. |
-| **Default root object** | `index.html` | A request for `https://…/` asks for the *empty key* `""`. That object doesn't exist, so you'd get an error. This setting maps `/` to `index.html`. |
+| **Choose a plan** | **Free** (flat-rate), or pay-as-you-go | Free costs $0/month, includes WAF, and can't produce a surprise bill. Its limit: no *custom* response-headers policies (see Step 5). Pay-as-you-go also costs about $0 here thanks to the always-free allowance, but WAF is extra. |
+| **Get started** | Name e.g. `careerhub-site`; type **Single website or app**; skip the domain | The domain option is for a custom domain (Route 53), which comes later. |
+| **Specify origin** | Origin type **Amazon S3** → *Browse S3* → your bucket. Leave origin path empty. | The *origin* is where CloudFront fetches files on a cache miss. |
+| …origin settings | **Use recommended origin settings**. Make sure private bucket access for CloudFront is allowed, if that option is shown. | For a private bucket this creates the **Origin Access Control (OAC)** and updates the **bucket policy** for you. |
+| …cache settings | **Use recommended cache settings** | This sets HTTPS redirect, GET/HEAD only and the CachingOptimized policy (see 4b). |
+| **Enable security** | Free plan: enable (included). Pay-as-you-go: do not enable. | WAF blocks malicious traffic patterns; on pay-as-you-go it has a monthly fee. |
+| **Review and create** | Create | |
+
+**"Recommended" is the right choice everywhere here.** "Customize" exists for unusual setups (multiple origins, special caching), and this project isn't one.
+
+### 4b. Afterwards: check the settings it chose, and set the one it skipped
+
+The wizard hides the details, but you should know what was configured and where to find it. Open the distribution and check:
+
+| Where | Setting | Expected | Why it matters |
+|---|---|---|---|
+| **Origins** tab | Origin domain | `<bucket>.s3.<region>.amazonaws.com` | The S3 *REST* endpoint. An `s3-website` endpoint would mean the public-website feature, which OAC doesn't work with. |
+| **Origins** tab | Origin access | **Origin access control** | CloudFront signs every request to S3 (SigV4), so S3 can verify it's really your distribution. (*OAI* is the older mechanism; OAC replaced it.) |
+| **Behaviors** tab → default | Viewer protocol policy | **Redirect HTTP to HTTPS** | All traffic is encrypted. CloudFront provides a free TLS certificate for `*.cloudfront.net`. |
+| **Behaviors** tab → default | Allowed methods | **GET, HEAD** | A static site only needs to be read. No `PUT`/`DELETE` through the CDN. |
+| **Behaviors** tab → default | Cache policy | **CachingOptimized** | Caches at the edge, follows your `Cache-Control` headers within its min/max limits, and compresses with gzip/Brotli. |
+| **General** tab → Settings → *Edit* | **Default root object** | `index.html` ⚠️ **set this yourself**; the wizard may not ask | A request for `https://…/` asks S3 for the *empty key* `""`. That doesn't exist, so you'd get AccessDenied. This maps `/` to `index.html`. |
+| S3 → bucket → **Permissions** | Bucket policy | Like the one below | Without it, S3 rejects CloudFront's requests. |
 
 Create the distribution. Its status shows **Deploying** for a few minutes while the configuration spreads to edge locations worldwide.
 
 ### Understand the bucket policy (read every line)
-If the console shows a policy to copy, paste it into S3 → bucket → **Permissions → Bucket policy**. It looks like this:
+The wizard normally adds this for you. If it instead shows a policy to copy, paste it into S3 → bucket → **Permissions → Bucket policy**. It looks like this:
 
 ```json
 {
@@ -174,27 +190,47 @@ If the console shows a policy to copy, paste it into S3 → bucket → **Permiss
 
 ## Step 5: Add security headers
 
-These HTTP response headers tell browsers to enable protections. Create a policy: CloudFront → **Policies → Response headers → Create response headers policy**, named e.g. `careerhub-security-headers`.
+Security headers are instructions that tell the browser to switch on extra protections for your site:
 
-| Header | Value | What it defends against |
-|---|---|---|
-| Strict-Transport-Security | max-age `31536000`, include subdomains | Stops downgrade attacks: the browser refuses plain HTTP for this site for a year. |
-| X-Content-Type-Options | `nosniff` (just tick it) | Stops the browser "guessing" a file type, e.g. running an uploaded text file as script. |
-| X-Frame-Options | `DENY` | Clickjacking: another site can't load yours in an invisible frame and trick clicks. |
-| Referrer-Policy | `strict-origin-when-cross-origin` | Limits what URL information leaks to other sites when users click links (like the Apply buttons). |
-| Content-Security-Policy | see below | Limits where scripts, styles and data may load from, which blocks most cross-site scripting (XSS). |
+| Header | What it defends against |
+|---|---|
+| **Strict-Transport-Security (HSTS)** | Downgrade attacks: the browser refuses plain HTTP for this site for a year. |
+| **X-Content-Type-Options: nosniff** | The browser "guessing" a file type, e.g. running an uploaded text file as script. |
+| **X-Frame-Options** | Clickjacking: another site loading yours in an invisible frame to trick clicks. |
+| **Referrer-Policy** | Full URLs leaking to other sites when users click links (like the Apply buttons). |
+| **Content-Security-Policy (CSP)** | Cross-site scripting (XSS): it limits where scripts, styles and data may load from. |
 
-CSP value (already tested against this app's build with no violations):
+How you add them depends on your plan.
 
+### Free plan (what this project uses): managed policy + CSP in the page
+
+Custom response-headers policies need a paid plan, so the job is **split between CloudFront and the app**:
+
+1. **CloudFront:** distribution → **Behaviors** → edit the default behavior → **Response headers policy** → choose the AWS-managed **`SecurityHeadersPolicy`** → save. It sends HSTS (1 year), `nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `X-Frame-Options: SAMEORIGIN` and a legacy `X-XSS-Protection` header (see the note below).
+2. **App:** the production build puts the CSP into `index.html` as a `<meta http-equiv="Content-Security-Policy">` tag (see `careerhub/vite.config.js`). You don't configure anything; it ships with the files you upload.
+
+The CSP (tested against this app's build, no violations):
 ```
-default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'none'
+default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'
 ```
+In plain English: "Only run scripts and styles from this site itself. No inline scripts, no plugins, no third-party code."
 
-In plain English: "Only run scripts and styles from this site itself. No inline scripts, no third-party code, nobody may frame this page."
+**Tradeoff to understand:** a CSP in a `<meta>` tag enforces almost everything a header would, but browsers ignore `frame-ancestors` there. That's why framing protection comes from the `X-Frame-Options` header in the managed policy. This is **defense in depth**: two layers, each covering what the other can't.
 
-Tick **Origin override** for each header so CloudFront's values always win. Save. Then go to your distribution → **Behaviors** → edit the default behavior → **Response headers policy** → choose `careerhub-security-headers` → save.
+> **Check your understanding:** Why can't the CSP simply go into the source `index.html`, so it also applies while running `npm run dev`?
+> <details><summary>Answer</summary>The Vite dev server injects small inline scripts (for live reloading). <code>script-src 'self'</code> blocks inline scripts, so the dev page would break. The policy is therefore added only to the production build.</details>
 
-> **Why this matters later:** once the app talks to API Gateway, you'll add that API's URL to `connect-src`. A CSP that lists *exactly* what's allowed is a living record of the site's dependencies.
+### Paid or pay-as-you-go plan: one custom policy
+
+CloudFront → **Policies → Response headers → Create**. Set HSTS (max-age `31536000`), nosniff, `X-Frame-Options: DENY`, Referrer-Policy `strict-origin-when-cross-origin`, and a CSP header (the value above plus `; frame-ancestors 'none'`). Tick **Origin override** on each, then attach it to the default behavior. The `<meta>` CSP then becomes a harmless second copy.
+
+> **Note on X-XSS-Protection:** leave it off whenever you have the choice. It controlled the old browser "XSS Auditor", which was unreliable and could itself be abused. Chrome removed it in 2019, and modern browsers ignore the header. CSP replaced it. In the managed policy it's harmless.
+>
+> **General lesson:** security checklists collect headers that were best practice years ago. Ask "what does this protect against *today*, and what replaced it?"
+
+Leave **CORS**, **custom headers**, **remove headers** and **Server-Timing** off. CORS comes up when the site calls an API on another domain.
+
+> **Why this matters later:** when the app talks to API Gateway, the API's origin is added to `connect-src` automatically at build time (from `VITE_API_BASE_URL`). A CSP that lists *exactly* what's allowed is a living record of the site's dependencies.
 
 ---
 
@@ -206,7 +242,7 @@ Once the distribution shows a **Last modified** date instead of *Deploying*:
 2. **Watch the cache work.** Open DevTools (F12) → **Network** → reload → click the `index-…js` request → *Response Headers*:
    - `x-cache: Miss from cloudfront` the first time, then `Hit from cloudfront` on later loads (sometimes after a couple of reloads).
    - `cache-control: public, max-age=31536000, immutable` on assets.
-3. **Check the security headers.** On the `index.html` request (the first one in the list), you should see `content-security-policy`, `strict-transport-security` and the rest. The **Console** tab should show no CSP errors.
+3. **Check the security headers.** On the `index.html` request (the first one in the list), you should see `strict-transport-security`, `x-content-type-options`, `x-frame-options` and `referrer-policy`. For the CSP, right-click the page → **View page source**: the first line inside `<head>` is the `Content-Security-Policy` meta tag. The **Console** tab should show no CSP errors.
 4. **Confirm the bucket is still private.** The S3 object URL from Step 3 must still return AccessDenied.
 5. **Try it from the command line** (Git Bash or PowerShell):
    ```bash
@@ -240,7 +276,7 @@ This manual process is slow and easy to get wrong. That's exactly why the next p
 | `AccessDenied` for every file | Bucket policy missing, or wrong bucket/distribution ARN in it | Recheck the policy against your IDs (Step 4) |
 | `AccessDenied` for one file | The file isn't in the bucket at that key (remember: 403 often means "not found") | Check the key in S3, e.g. `dist/` uploaded as a folder by mistake |
 | Blank page; console says a module script was blocked because of a MIME type | Wrong Content-Type on a `.js` object | Re-upload through the console, or check the object's metadata |
-| Blank page; console shows CSP errors | The CSP header changed, or a build added inline code | Compare the header with Step 5, then ask |
+| Blank page; console shows CSP errors | The CSP changed, or a build added inline code | Compare with Step 5, then ask |
 | Old version still showing after a deploy | `index.html` cached at the edge or in the browser | Invalidate `/index.html` and `/`, then hard-reload (Ctrl+Shift+R) |
 | Still *Deploying* after 15+ minutes | Normal on rare occasions | Wait; it doesn't affect anything you've already set up |
 
@@ -251,7 +287,7 @@ This manual process is slow and easy to get wrong. That's exactly why the next p
 - **CDN basics:** edges, origins, hits and misses, TTLs, invalidation.
 - **Least-privilege access:** a resource policy scoped to one service, one action and one specific distribution.
 - **Caching strategy:** content-hashed assets cached "forever", with the entry point revalidated every time.
-- **Defense in depth:** HTTPS-only, HSTS, CSP, nosniff, frame denial.
+- **Defense in depth:** HTTPS-only, HSTS, CSP, nosniff, frame protection. Each control is placed where it works best (CDN header or page), and the two layers cover each other's gaps.
 
 ## Next up
 - **Guide 02: CI/CD with GitHub Actions**, using OIDC, a deploy role with least-privilege permissions, and `aws s3 sync` + invalidation.

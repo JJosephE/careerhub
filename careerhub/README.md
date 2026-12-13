@@ -125,8 +125,8 @@ The app is a static bundle with no server-side code or client-side routing. The 
 | Cache: `index.html` | `Cache-Control: no-cache` so new deployments are picked up immediately |
 | Cache: `assets/*` | `Cache-Control: public, max-age=31536000, immutable` (filenames are content-hashed) |
 | Content types | `.js` → `text/javascript`, `.css` → `text/css`, `.svg` → `image/svg+xml` (`aws s3 sync` sets these) |
-| Security headers | CloudFront response headers policy: HSTS, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `X-Frame-Options: DENY` |
-| CSP (suggested) | `default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'none'` — add the API Gateway origin to `connect-src` once the live API is connected. Verify in the browser console after deploying |
+| Security headers | Attach the AWS-managed **`SecurityHeadersPolicy`** response headers policy to the default behavior (HSTS, nosniff, Referrer-Policy, `X-Frame-Options: SAMEORIGIN`). On a paid plan a custom policy can be used instead |
+| CSP | **Shipped by the app**: `vite.config.js` injects a `<meta http-equiv="Content-Security-Policy">` tag into the production `index.html` (the CloudFront Free plan doesn't allow custom header policies). `VITE_API_BASE_URL`'s origin is added to `connect-src` automatically. Meta CSPs can't use `frame-ancestors`; X-Frame-Options covers that |
 | Build env vars | None today. Later: `VITE_API_BASE_URL` at build time (it is embedded in the public bundle, so it must never be a secret) |
 
 A typical CI build step is `npm ci && npm run lint && npm run build` in the `careerhub/` directory (Node 20.19+ or 22.12+, required by Vite 8).
