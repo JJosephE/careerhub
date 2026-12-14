@@ -170,7 +170,7 @@ Think about what the deploy actually does, and grant exactly that:
 | …and uploads changed files | `s3:PutObject` | **objects** in the bucket |
 | Clear the cached `index.html` | `cloudfront:CreateInvalidation` | **one distribution** |
 
-Role → **Permissions → Add permissions → Create inline policy** → **JSON**:
+IAM → Roles → **`careerhub-github-deploy`** (the role you made in Step 2) → **Permissions → Add permissions → Create inline policy** → **JSON**. Replace every `<PLACEHOLDER>` including its angle brackets, e.g. `arn:aws:s3:::careerhub-site-abc123`:
 
 ```json
 {
