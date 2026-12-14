@@ -418,5 +418,5 @@ Make a small visible change, e.g. in `careerhub/index.html` change the `<meta na
 - **Pipeline security:** minimal `GITHUB_TOKEN` permissions, OIDC only in the job that needs it, fork protections, secret masking in public logs, and defense in depth between the workflow and AWS.
 
 ## Next up
-- **Guide 03: Backend API**, with API Gateway, Lambda and DynamoDB. The pipeline will grow a second deploy target, and `VITE_API_BASE_URL` gets a real value.
+- **[Guide 03: Backend API](03-backend-api-lambda-dynamodb.md)**, with API Gateway, Lambda and DynamoDB. The pipeline will grow a second deploy target, and `VITE_API_BASE_URL` gets a real value.
 - *Optional hardening:* a GitHub **environment** named `production` with required reviewers, so every deploy waits for your approval. The token's `sub` then becomes `repo:JJosephE/careerhub:environment:production`; work out what that means for your trust policy before you turn it on.

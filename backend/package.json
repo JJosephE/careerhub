@@ -1,0 +1,12 @@
+{
+  "name": "careerhub-backend",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "CareerHub Lambda functions. No runtime dependencies: the AWS SDK v3 ships with the Lambda Node.js runtime.",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test",
+    "seed": "node scripts/make-seed.mjs"
+  }
+}

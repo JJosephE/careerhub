@@ -24,8 +24,8 @@ flowchart LR
 |---|---|---|
 | 1 | React frontend on mock data | ✅ Done |
 | 2 | Static hosting: S3 + CloudFront | ✅ Done ([guide](docs/aws/01-static-hosting-s3-cloudfront.md)) |
-| 3 | CI/CD with GitHub Actions | 🔜 In progress ([guide](docs/aws/02-cicd-github-actions-oidc.md)) |
-| 4 | Backend: API Gateway, Lambda, DynamoDB, EventBridge | Planned |
+| 3 | CI/CD with GitHub Actions | ✅ Done ([guide](docs/aws/02-cicd-github-actions-oidc.md)) |
+| 4 | Backend: API Gateway, Lambda, DynamoDB, EventBridge | 🔜 In progress ([guide](docs/aws/03-backend-api-lambda-dynamodb.md)) |
 | 5 | Auth (Cognito), monitoring (CloudWatch) | Planned |
 | 6 | Infrastructure as Code (Terraform) | Planned |
 
@@ -34,6 +34,7 @@ flowchart LR
 | Path | Contents |
 |---|---|
 | [`careerhub/`](careerhub/) | React + Vite + Tailwind frontend ([README](careerhub/README.md): run, build and deployment requirements) |
+| [`backend/`](backend/) | Lambda functions (Node.js, no dependencies) and the DynamoDB seed script ([README](backend/README.md)) |
 | [`docs/`](docs/) | Learning guides for the AWS and DevOps work |
 | [`.kiro/specs/`](.kiro/specs/careerhub-frontend/) | Requirements, design and the implementation checklist |
 | [`AGENTS.md`](AGENTS.md) / [`CLAUDE.md`](CLAUDE.md) | Context for AI coding agents working on this repo |

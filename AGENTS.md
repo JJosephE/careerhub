@@ -11,14 +11,14 @@ Long-term goal: collect listings from external job APIs, then filter and rank th
 
 ## Repository layout
 - `careerhub/`: the React 19, Vite and Tailwind CSS v3 app. Run `npm run dev`, `npm run build` (output goes to `dist/`) or `npm run lint` (oxlint).
+- `backend/`: Lambda functions (Node.js ESM, **no dependencies**: the AWS SDK v3 comes with the Lambda runtime, so each handler can be pasted into the console). `get-jobs/index.mjs` serves `GET /jobs?profile=`; `scripts/make-seed.mjs` writes DynamoDB batch files from the mock JSON (`npm run seed`); tests use `node --test` (`npm test`).
 - `docs/`: learning guides for the user's AWS work (`docs/aws/NN-*.md`). Write them to teach: concepts, why, security, verification checks and check-your-understanding questions. Not just click-paths.
 - `.kiro/specs/careerhub-frontend/`: the source of truth. It holds `requirements.md`, `design.md` and `tasks.md` (the checklist).
 
 ## Frontend architecture
 - **State:** React Context in `src/context/` (Theme, Profile, JobData, Bookmark, AppStatus), combined in `AppProviders`. There is no router and no state library.
 - **Data:** components never import JSON directly. They read from context, which calls `src/services/jobService.js` (`fetchJobsByProfile(profileId)`).
-  - Today that function loads `src/data/{tech,legal}-jobs.json`.
-  - Later it becomes `fetch(${VITE_API_BASE_URL}/jobs?profile=...)`. Only that file should change.
+  - If `VITE_API_BASE_URL` is set it calls `${VITE_API_BASE_URL}/jobs?profile=...` (API Gateway HTTP API → Lambda → DynamoDB table `careerhub-jobs`, keys `profileId`/`id`). Otherwise it loads `src/data/{tech,legal}-jobs.json`. Only that file knows the source.
 - **Persistence:** localStorage only, accessed through `src/services/storageService.js`.
   - Keys are prefixed `careerhub_`.
   - Every call is wrapped in try/catch.
@@ -59,7 +59,8 @@ Long-term goal: collect listings from external job APIs, then filter and rank th
   - 22 interaction checks
   - no sideways scrolling at widths from 320 to 1920px
   - the CSP suggested in the README causes no violations
-- Guide 01 is done: the site is live on CloudFront (Free flat-rate plan, managed SecurityHeadersPolicy, meta CSP). The user is now working through `docs/aws/02` (GitHub Actions + OIDC). The user writes `.github/workflows/deploy.yml` themselves from the guide (CI/CD is theirs); the guide uses repo secrets `AWS_ROLE_ARN`, `S3_BUCKET`, `CLOUDFRONT_DISTRIBUTION_ID`, the variable `AWS_REGION` and the optional variable `VITE_API_BASE_URL`. Task 15 (tests, optional) is still open.
+- Guides 01 and 02 are done: the site is live on CloudFront (Free flat-rate plan, managed SecurityHeadersPolicy, meta CSP) and every push to `main` that touches `careerhub/**` deploys it through the user's `.github/workflows/deploy.yml` (OIDC role `careerhub-github-deploy`; secrets `AWS_ROLE_ARN`, `S3_BUCKET`, `CLOUDFRONT_DISTRIBUTION_ID`; variables `AWS_REGION` and optional `VITE_API_BASE_URL`). The repo uses GitHub's immutable OIDC `sub` format (`repo:JJosephE@<id>/careerhub@<id>:ref:refs/heads/main`). **A push to `main` now deploys to production, so leave pushing app changes to the user.**
+- Guide 03 (API Gateway HTTP API + Lambda + DynamoDB) is written and the user is working through it. Backend code is in `backend/` (12 `node --test` tests pass; the handler was also run against the real AWS SDK with a fake DynamoDB endpoint, and the app passed all 22 browser checks against a stand-in API). Next: Guide 04 (EventBridge job collection). Task 15 (frontend tests, optional) is still open.
 - `careerhub/README.md` → "Deployment Requirements" lists what the S3 and CloudFront setup needs: OAC, cache headers, security headers and a CSP. Keep it current whenever the app's needs change.
 - Implementation notes:
   - Mock dates are shifted so the newest listing is "today" (`shiftMockDatesToToday` in `jobService.js`, mock only).

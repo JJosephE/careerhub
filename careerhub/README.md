@@ -4,7 +4,7 @@
 
 CareerHub is a personalized job discovery platform that presents job listings across two profile tabs: **Tech Opportunities** and **Legal Opportunities**. Users can filter, search, bookmark, and track application status for each listing.
 
-This phase is a **frontend-only build** using mock JSON data. It is designed for future deployment to AWS S3 + CloudFront as a fully static site — no server required. When a live API is available, only a single service file needs to change (see [Future AWS Integration](#future-aws-integration)).
+This phase is a **frontend-only build** using mock JSON data. It is designed for future deployment to AWS S3 + CloudFront as a fully static site — no server required. It can also read listings from the live serverless API when `VITE_API_BASE_URL` is set (see [Data Source](#data-source-mock-or-live-api)).
 
 ---
 
@@ -79,37 +79,22 @@ src/
 
 ---
 
-## Future AWS Integration
+## Data Source: Mock or Live API
 
-To connect CareerHub to a live API Gateway endpoint, **only `src/services/jobService.js` needs to change**.
+`src/services/jobService.js` is the only file that knows where listings come from:
 
-Replace the dynamic JSON import with a `fetch` call:
+- **`VITE_API_BASE_URL` set** → `GET ${VITE_API_BASE_URL}/jobs?profile=<tech|legal>` (API Gateway → Lambda → DynamoDB; code in [`../backend/`](../backend/), setup in [Guide 03](../docs/aws/03-backend-api-lambda-dynamodb.md)).
+- **Not set** → the bundled mock JSON in `src/data/` (dates shifted so the newest is today). The app runs locally with no backend.
 
-```js
-// Before (mock data)
-const data = await import(`../data/${profileId}-jobs.json`);
-...
-return shiftMockDatesToToday(data.default);
+The API must return a JSON array with the same `JobListing` shape as the JSON files (see `.kiro/specs/careerhub-frontend/design.md`) and allow the site's origin via CORS. A non-2xx status or a non-array body shows the error state with a retry button.
 
-// After (live API)
-const res = await fetch(
-  `${import.meta.env.VITE_API_BASE_URL}/jobs?profile=${encodeURIComponent(profileId)}`
-);
-if (!res.ok) throw new Error(`API error ${res.status}: ${res.statusText}`);
-return res.json();
-```
-
-Also delete the mock-only `shiftMockDatesToToday` helper. The API must return the same `JobListing` shape as the JSON files (see `.kiro/specs/careerhub-frontend/design.md`) and allow the site's origin via CORS.
-
-### Setting the API base URL
-
-**Local development** — create `.env.local` (not committed to version control):
+**Local development:** create `.env.local` (git-ignored):
 
 ```
-VITE_API_BASE_URL=https://your-api-id.execute-api.us-east-1.amazonaws.com/prod
+VITE_API_BASE_URL=https://your-api-id.execute-api.us-east-1.amazonaws.com
 ```
 
-**Production** — pass `VITE_API_BASE_URL` as a build-time environment variable in your CI/CD pipeline or AWS CodeBuild configuration before running `npm run build`. Vite inlines the value at build time, so no runtime environment injection is needed.
+**Production:** set `VITE_API_BASE_URL` as a GitHub Actions repository **variable**; the deploy workflow passes it to `npm run build`. Vite inlines it at build time, and the build adds its origin to the CSP's `connect-src`. It is public (it ends up in the bundle), so it must never be a secret.
 
 ---
 
@@ -127,6 +112,7 @@ The app is a static bundle with no server-side code or client-side routing. The 
 | Content types | `.js` → `text/javascript`, `.css` → `text/css`, `.svg` → `image/svg+xml` (`aws s3 sync` sets these) |
 | Security headers | Attach the AWS-managed **`SecurityHeadersPolicy`** response headers policy to the default behavior (HSTS, nosniff, Referrer-Policy, `X-Frame-Options: SAMEORIGIN`). On a paid plan a custom policy can be used instead |
 | CSP | **Shipped by the app**: `vite.config.js` injects a `<meta http-equiv="Content-Security-Policy">` tag into the production `index.html` (the CloudFront Free plan doesn't allow custom header policies). `VITE_API_BASE_URL`'s origin is added to `connect-src` automatically. Meta CSPs can't use `frame-ancestors`; X-Frame-Options covers that |
-| Build env vars | None today. Later: `VITE_API_BASE_URL` at build time (it is embedded in the public bundle, so it must never be a secret) |
+| Build env vars | `VITE_API_BASE_URL` (optional): the HTTP API's invoke URL, no trailing slash. Embedded in the public bundle, so never a secret |
+| API (when used) | HTTP API route `GET /jobs` → Lambda `backend/get-jobs` (env `JOBS_TABLE_NAME`; role: `dynamodb:Query` on that table only) → DynamoDB table with partition key `profileId` (S) and sort key `id` (S). CORS: allow the site's origin (and `http://localhost:5173` for dev), method `GET`, no extra headers, no credentials. Throttle the stage |
 
 A typical CI build step is `npm ci && npm run lint && npm run build` in the `careerhub/` directory (Node 20.19+ or 22.12+, required by Vite 8).
