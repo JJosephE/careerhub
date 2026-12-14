@@ -1,24 +1,22 @@
 // ═══════════════════════════════════════════════════════════════════
-// DATA SERVICE — FUTURE API GATEWAY INTEGRATION
+// DATA SERVICE: the only place that knows where job listings come from.
 //
-// CURRENT (mock): Uses dynamic import() to load local JSON files.
+// LIVE: if VITE_API_BASE_URL is set at build/dev time, listings come from
+//   GET ${VITE_API_BASE_URL}/jobs?profile=<id>   (API Gateway → Lambda →
+//   DynamoDB; see backend/get-jobs and docs/aws/03). The response is a JSON
+//   array with the same shape as src/data/*-jobs.json.
+// MOCK: otherwise the bundled JSON files are used, so the app still runs
+//   locally with no backend.
 //
-// TO CONNECT TO AWS API GATEWAY, replace the mock block below with:
-//
-//   const res = await fetch(
-//     `${import.meta.env.VITE_API_BASE_URL}/jobs?profile=${profileId}`
-//   );
-//   if (!res.ok) throw new Error(`API error ${res.status}: ${res.statusText}`);
-//   return res.json();
-//
-// Set VITE_API_BASE_URL in .env.local for development, or as a
-// build-time environment variable in your CI/CD pipeline for production.
-// No other files need to change.
+// Set VITE_API_BASE_URL in .env.local for development, or as a GitHub
+// Actions repository variable for production builds. It ends up in the
+// public bundle, so it must never be a secret.
 // ═══════════════════════════════════════════════════════════════════
 
 import { isValidProfileId } from '../constants/profiles';
 import { parseDate, toIsoDate } from '../utils/dateUtils';
 
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/+$/, '');
 const SIMULATED_DELAY_MS = 300;
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -34,17 +32,27 @@ export async function fetchJobsByProfile(profileId) {
     throw new Error('Unknown profile: ' + profileId);
   }
 
-  // --- MOCK BLOCK (replace with fetch() call above for live API) ---
+  return API_BASE_URL ? fetchFromApi(profileId) : loadMockJobs(profileId);
+}
+
+async function fetchFromApi(profileId) {
+  const res = await fetch(`${API_BASE_URL}/jobs?profile=${encodeURIComponent(profileId)}`, {
+    headers: { Accept: 'application/json' },
+  });
+  if (!res.ok) throw new Error(`API error ${res.status}`);
+  const data = await res.json();
+  if (!Array.isArray(data)) throw new Error('Unexpected API response');
+  return data;
+}
+
+async function loadMockJobs(profileId) {
   const data = await import(`../data/${profileId}-jobs.json`);
-
   await new Promise((resolve) => setTimeout(resolve, SIMULATED_DELAY_MS));
-
   return shiftMockDatesToToday(data.default);
-  // --- END MOCK BLOCK ---
 }
 
 /**
- * MOCK ONLY — delete together with the mock block when going live.
+ * MOCK ONLY (the seeded DynamoDB data is shifted once, at seed time).
  * The JSON files contain fixed dates. Shift every date by the same number of
  * days so the newest listing is "today"; this keeps the New/Urgent badges,
  * "New This Week" stat and date filters meaningful whenever the demo runs.
