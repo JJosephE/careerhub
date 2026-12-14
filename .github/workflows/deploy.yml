@@ -1,0 +1,77 @@
+name: Deploy frontend
+
+on:
+  push:
+    branches: [main]
+    paths: ['careerhub/**', '.github/workflows/deploy.yml']
+  pull_request:
+    paths: ['careerhub/**', '.github/workflows/deploy.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: careerhub
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: careerhub/package-lock.json
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+        env:
+          VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL }}
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: site
+          path: careerhub/dist
+          retention-days: 7
+
+  deploy:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: dist
+
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      - name: Upload assets (cached for a year)
+        run: >
+          aws s3 sync dist/assets "s3://${{ secrets.S3_BUCKET }}/assets"
+          --cache-control "public, max-age=31536000, immutable"
+
+      - name: Upload entry files (revalidated every time)
+        run: >
+          aws s3 sync dist "s3://${{ secrets.S3_BUCKET }}"
+          --exclude "assets/*"
+          --cache-control "no-cache"
+
+      - name: Invalidate index.html at the edge
+        run: >
+          aws cloudfront create-invalidation
+          --distribution-id "${{ secrets.CLOUDFRONT_DISTRIBUTION_ID }}"
+          --paths "/index.html" "/"
