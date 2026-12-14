@@ -149,6 +149,10 @@ Line by line:
 - **`sub` condition**: the token must come from *this repo*, *this branch*. This is the line that makes the role yours alone.
 - **`StringEquals` vs `StringLike`**: the wizard may generate `StringLike`, which allows wildcards (`*`). With no wildcard in the value they behave the same, but `StringEquals` makes it impossible to accidentally broaden it later. A trust policy with `"sub": "repo:JJosephE/*"` would let *any* branch (including a branch from a pull request you merged carelessly) deploy to production.
 
+> 🔎 **Check the exact `sub` format GitHub uses for your repo.** Newer repos use an **immutable subject**: the owner and repo *numeric IDs* are added to the names, e.g. `repo:JJosephE@123040698/careerhub@1487495003:ref:refs/heads/main`. To see which format yours uses, run `gh api repos/<owner>/<repo>/actions/oidc/customization/sub` (read-only). If the output contains `"use_immutable_subject":true`, your `sub` is the `sub_claim_prefix` it shows followed by `:ref:refs/heads/main`. Use that in the trust policy.
+>
+> **Why IDs?** Names can be reused but IDs can't. If you renamed or deleted the account or the repo and someone else registered the same name, a name-only `sub` would let *their* workflows into your AWS account (a "repo resurrection" attack). The IDs can never be reused, so the new format closes that hole.
+
 > ⚠️ **Never** remove the `sub` condition. A role that trusts the GitHub provider with only an `aud` check can be assumed by **any GitHub repository in the world**. This exact misconfiguration has been found in real companies' accounts.
 
 > **Check your understanding:** You push to a branch called `feature/test` and its workflow tries to deploy. What does STS say, and why?
@@ -394,7 +398,7 @@ Make a small visible change, e.g. in `careerhub/index.html` change the `<meta na
 | Symptom (in the failing step's log) | Likely cause | Fix |
 |---|---|---|
 | `Could not load credentials from any providers` / `Credentials could not be loaded` | The job lacks `id-token: write`, or the run came from a fork | Check the `deploy` job's `permissions:` block |
-| `Not authorized to perform sts:AssumeRoleWithWebIdentity` | Trust policy mismatch: wrong `sub` (typo, case, branch), wrong account ID in `Federated`, or provider audience isn't `sts.amazonaws.com` | Compare the trust policy with Step 2 character by character. The `sub` is case-sensitive. |
+| `Not authorized to perform sts:AssumeRoleWithWebIdentity` | Trust policy mismatch: wrong `sub` (typo, case, branch, or the repo uses the **immutable subject** format with numeric IDs; see the 🔎 note in Step 2), wrong account ID in `Federated`, or provider audience isn't `sts.amazonaws.com` | Compare the trust policy with Step 2 character by character. The `sub` is case-sensitive. |
 | `Input required and not supplied: role-to-assume` | Secret name misspelled or created as a *variable* instead of a *secret* | Check names and tabs in Step 4 |
 | `AccessDenied … s3:ListBucket` | Resource is `bucket/*` instead of the bare bucket ARN | Fix the first statement in Step 3 |
 | `AccessDenied … s3:PutObject` | Resource is the bare bucket ARN instead of `bucket/*`, or a typo in the bucket name | Fix the second statement in Step 3 |
