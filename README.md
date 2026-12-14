@@ -23,8 +23,8 @@ flowchart LR
 | Phase | Scope | Status |
 |---|---|---|
 | 1 | React frontend on mock data | ✅ Done |
-| 2 | Static hosting: S3 + CloudFront | 🔜 In progress ([guide](docs/aws/01-static-hosting-s3-cloudfront.md)) |
-| 3 | CI/CD with GitHub Actions | Planned |
+| 2 | Static hosting: S3 + CloudFront | ✅ Done ([guide](docs/aws/01-static-hosting-s3-cloudfront.md)) |
+| 3 | CI/CD with GitHub Actions | 🔜 In progress ([guide](docs/aws/02-cicd-github-actions-oidc.md)) |
 | 4 | Backend: API Gateway, Lambda, DynamoDB, EventBridge | Planned |
 | 5 | Auth (Cognito), monitoring (CloudWatch) | Planned |
 | 6 | Infrastructure as Code (Terraform) | Planned |

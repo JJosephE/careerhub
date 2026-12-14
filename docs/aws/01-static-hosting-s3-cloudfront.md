@@ -290,5 +290,5 @@ This manual process is slow and easy to get wrong. That's exactly why the next p
 - **Defense in depth:** HTTPS-only, HSTS, CSP, nosniff, frame protection. Each control is placed where it works best (CDN header or page), and the two layers cover each other's gaps.
 
 ## Next up
-- **Guide 02: CI/CD with GitHub Actions**, using OIDC, a deploy role with least-privilege permissions, and `aws s3 sync` + invalidation.
+- **[Guide 02: CI/CD with GitHub Actions](02-cicd-github-actions-oidc.md)**, using OIDC, a deploy role with least-privilege permissions, and `aws s3 sync` + invalidation.
 - *Optional:* a custom domain with Route 53 and an ACM certificate. CloudFront requires the certificate to be in `us-east-1`; ask why when you get there.

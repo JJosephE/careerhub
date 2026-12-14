@@ -5,7 +5,7 @@ Learning-oriented guides for the cloud and DevOps side of CareerHub. Each guide 
 | # | Guide | Status |
 |---|---|---|
 | 01 | [Hosting the frontend on S3 + CloudFront](aws/01-static-hosting-s3-cloudfront.md) | Ready |
-| 02 | CI/CD with GitHub Actions + OIDC | Planned |
+| 02 | [CI/CD with GitHub Actions + OIDC](aws/02-cicd-github-actions-oidc.md) | Ready |
 | 03 | Backend API: API Gateway + Lambda + DynamoDB | Planned |
 | 04 | Scheduled job collection: EventBridge | Planned |
 | 05 | Authentication: Cognito | Planned |

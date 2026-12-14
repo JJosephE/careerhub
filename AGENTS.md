@@ -52,14 +52,14 @@ Long-term goal: collect listings from external job APIs, then filter and rank th
 - Tick items in `tasks.md` as they're completed. Run lint and build (and tests, once they exist) after meaningful changes.
 - Keep explanations short.
 
-## Known state (as of 2026-12-13)
+## Known state (as of 2026-12-14)
 - Tasks 1–14 are done. The frontend is complete on mock data and ready to deploy to S3 + CloudFront.
 - Lint and the build pass. The only lint output is 10 harmless fast-refresh warnings on the context files.
 - Checked in headless Chrome against the production build served from a sub-path (scratch scripts, not saved in the repo):
   - 22 interaction checks
   - no sideways scrolling at widths from 320 to 1920px
   - the CSP suggested in the README causes no violations
-- The user is working through `docs/aws/01` (S3 + CloudFront, Free flat-rate plan). Next: finish deployment, then Guide 02 (GitHub Actions + OIDC). Task 15 (tests, optional) is still open.
+- Guide 01 is done: the site is live on CloudFront (Free flat-rate plan, managed SecurityHeadersPolicy, meta CSP). The user is now working through `docs/aws/02` (GitHub Actions + OIDC). The user writes `.github/workflows/deploy.yml` themselves from the guide (CI/CD is theirs); the guide uses repo secrets `AWS_ROLE_ARN`, `S3_BUCKET`, `CLOUDFRONT_DISTRIBUTION_ID`, the variable `AWS_REGION` and the optional variable `VITE_API_BASE_URL`. Task 15 (tests, optional) is still open.
 - `careerhub/README.md` → "Deployment Requirements" lists what the S3 and CloudFront setup needs: OAC, cache headers, security headers and a CSP. Keep it current whenever the app's needs change.
 - Implementation notes:
   - Mock dates are shifted so the newest listing is "today" (`shiftMockDatesToToday` in `jobService.js`, mock only).
