@@ -230,7 +230,7 @@ GitHub repo → **Settings → Secrets and variables → Actions**.
 
 ## Step 5: Write the workflow
 
-Create the file **`.github/workflows/deploy.yml`** in the repo root (not inside `careerhub/`). Type it yourself rather than pasting: reading each line as you write it is how it sticks.
+Create the file **`.github/workflows/deploy.yml`** in the repo root: the top folder that holds `README.md`, `AGENTS.md` and `careerhub/`, not inside `careerhub/`. GitHub only reads workflows from `.github/workflows/` at the top of the repo; anywhere else they are silently ignored. (VS Code tip: **New File** → type `.github/workflows/deploy.yml` and it creates the folders.) Type it yourself rather than pasting: reading each line as you write it is how it sticks.
 
 ```yaml
 name: Deploy frontend
